@@ -43,7 +43,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20261208-220427-6BBB-MatharA001724RecurrenceDFinite"
 required_check: Check
 roadmap_actions_lock: false
 strict_host_adapters: {}
