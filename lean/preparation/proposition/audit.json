@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The polynomial at N = 0 is 1 and the sequence at n = 0 has its single k = 0 term.",
+      "clause": "signed_sum",
+      "conclusion": "The Lean sum has exactly the same term and endpoints as Crstici’s formula.",
+      "definitions": "matharA001724Stirling is the coefficient of the integer falling factorial. matharA001724Sequence uses the signs, binomial factor and weight 5^k of the source sum.",
+      "dependencies": "Finset.range, Polynomial.coeff, Nat.choose and the canonical cast to the integers.",
+      "hypotheses": "N, K, n and k are natural numbers and the Stirling numbers use the signed convention.",
+      "nonvacuity": "The resulting a(0) is 1. Independent exact arithmetic matches every archived term from a(0) through a(17).",
+      "quantifiers": "For every n in the naturals, the inner index covers every k from 0 through n.",
+      "scope_and_credit": "Borislav Crstici, January 26, 2004, OEIS A001724 revision 43, FORMULA line 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 5 the fifth lag is a(0). The source gives five lags and leaves the onset implicit.",
+      "clause": "five_lag_recurrence",
+      "conclusion": "The six coefficients on a(n), a(n-1), ..., a(n-5) agree with the source and the sum is zero.",
+      "definitions": "The recurrence uses the same a(n) defined by the signed sum and takes n - j as a natural sequence index.",
+      "dependencies": "The only mathematical input to the recurrence assertion is the signed-sum sequence. Blanco Gómez’s independent derivation in Proposition 7.39 takes Jovovic’s EGF as its starting premise.",
+      "hypotheses": "All five lagged indices exist and all coefficient arithmetic takes place in the integers.",
+      "nonvacuity": "The target includes n = 5 and every greater natural index, with coefficient 1 on a(n).",
+      "quantifiers": "For every natural n with 5 ≤ n.",
+      "scope_and_credit": "R. J. Mathar, July 20, 2026, OEIS A001724 revisions 42 and 43. Roberto Blanco Gómez gives the conditional all-index recurrence in the English Version 6, p. 33.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum includes j = 0, where the iterate is the identity, and j = r. The nonzero witness lies within this same range.",
+      "clause": "ordinary_series_d_finiteness",
+      "conclusion": "The finite differential expression is zero in the rational formal power series ring.",
+      "definitions": "PowerSeries.mk uses a(n) itself as its coefficient after casting to the rationals. The operator uses each j from 0 to r, the polynomial embedding and the j-fold formal derivative.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Derivative and its polynomial-to-power-series coercion.",
+      "hypotheses": "The coefficient ring is the rational numbers. The manuscript specifies the ordinary formal-series reading of the source’s D-finiteness assertion.",
+      "nonvacuity": "The witness condition excludes an all-zero operator. In the fixed Lean solution the order is six and its highest coefficient is −X^10.",
+      "quantifiers": "There exist a natural r and a family p of rational polynomials. Some j ≤ r has p(j) ≠ 0.",
+      "scope_and_credit": "Mathar’s D-finiteness conjecture with the explicit ordinary reading retained by the fixed TrureTuring declaration MatharA001724.result. Jovovic’s displayed EGF identity has its own proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "43f57bf42eea8fc1e50eb48857c35bd3eed9feec63d4b2773728ccfbcf1f8205",
+  "repository": "lean4human/L4H-20261208-220427-6BBB-MatharA001724RecurrenceDFinite",
+  "reviewer_operation": "site-review-iesqwF2GRemeEyuiz1ry5fwqAbWmT3a6VRAy6ulp33c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The signed-sum definition and each of the five lag coefficients match FORMULA lines 1 and 4 of immutable OEIS A001724 revision 43. The all-valid-index onset and ordinary-series convention are explicit. The bilingual statement, frozen manuscript and formal target preserve both clauses and their domains. The authorship is confirmed by revisions 42 and 43. The article’s conditional EGF argument and the direct complete Lean proof are credited separately.",
+  "source_digest": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4",
+  "target_id": "proposition"
+}

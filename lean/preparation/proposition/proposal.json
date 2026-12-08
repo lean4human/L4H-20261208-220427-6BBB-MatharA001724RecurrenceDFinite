@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Set\n$$\ns(N,K)=[X^K]\\prod_{i=0}^{N-1}(X-i),\\qquad\na(n)=\\sum_{k=0}^n(-1)^{n+k}\\binom{k+4}{4}5^k s(n+4,k+4).\n$$",
+      "id": "signed_sum",
+      "lean_fragment": "(-1 : ℤ) ^ (n + k) * ((k + 4).choose 4 : ℤ) * (5 : ℤ) ^ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does this sequence satisfy the following recurrence for every natural $n\\ge 5$?\n\n$$\n\\begin{aligned}\na(n)&+5(-n-6)a(n-1)+5(2n^2+22n+61)a(n-2)\\\\\n&-5(n+5)(2n^2+20n+51)a(n-3)\\\\\n&+(5n^4+90n^3+610n^2+1845n+2101)a(n-4)\n -(n+4)^5a(n-5)=0.\n\\end{aligned}\n$$",
+      "id": "five_lag_recurrence",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the ordinary formal generating series $O(X)=\\sum_{n\\ge0}a(n)X^n$ D-finite over $\\mathbb Q$? Specifically, do there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[X]$, at least one nonzero, such that\n\n$$\n\\sum_{j=0}^r p_j(X)D^j O(X)=0.\n$$",
+      "id": "ordinary_series_d_finiteness",
+      "lean_fragment": "(∃ j : ℕ, j ≤ r ∧ p j ≠ 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6d105e0bae90628452672f72e867e39e45329571",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition uses Crstici’s inclusive sum, checks the recurrence at every natural index from 5 onward and asks for a nonzero polynomial-coefficient operator annihilating the ordinary formal series.",
+      "credit": "R. J. Mathar added the conjecture to OEIS A001724 revision 42 on July 20, 2026. Approved revision 43 preserves it. Borislav Crstici supplied the signed sum on January 26, 2004. Roberto Blanco Gómez derived the recurrence in Proposition 7.39, p. 33, conditional on Vladeta Jovovic’s stated logarithmic exponential generating function. The fixed TrureTuring declaration MatharA001724.result proves both frozen clauses directly from the signed sum.",
+      "motivation": "Mathar asks whether the generalized Stirling sequence A001724 obeys a specified five-lag recurrence and is D-finite. Its full signed-sum definition and its ordinary rational formal series make both assertions precise.",
+      "statement": "Set\n$$\ns(N,K)=[X^K]\\prod_{i=0}^{N-1}(X-i),\\qquad\na(n)=\\sum_{k=0}^n(-1)^{n+k}\\binom{k+4}{4}5^k s(n+4,k+4).\n$$\n\nDoes this sequence satisfy the following recurrence for every natural $n\\ge 5$?\n\n$$\n\\begin{aligned}\na(n)&+5(-n-6)a(n-1)+5(2n^2+22n+61)a(n-2)\\\\\n&-5(n+5)(2n^2+20n+51)a(n-3)\\\\\n&+(5n^4+90n^3+610n^2+1845n+2101)a(n-4)\n -(n+4)^5a(n-5)=0.\n\\end{aligned}\n$$\n\nIs the ordinary formal generating series $O(X)=\\sum_{n\\ge0}a(n)X^n$ D-finite over $\\mathbb Q$? Specifically, do there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[X]$, at least one nonzero, such that\n\n$$\n\\sum_{j=0}^r p_j(X)D^j O(X)=0.\n$$",
+      "title": "Mathar’s recurrence and ordinary-series D-finiteness conjecture for OEIS A001724"
+    },
+    "zh": {
+      "contribution": "冻结命题采用 Crstici 的含端点和式，要求对所有自然数 n ≥ 5 成立递推，并要求存在湮灭普通形式生成级数的非零多项式系数微分算子。",
+      "credit": "R. J. Mathar 于 2026 年 7 月 20 日在 OEIS A001724 第 42 版加入该猜想，第 43 版批准并保留原句。Borislav Crstici 于 2004 年 1 月 26 日给出带符号和式。Roberto Blanco Gómez 在第 33 页命题 7.39 中以 Vladeta Jovovic 给出的对数形式指数生成函数为前提推导该递推。TrureTuring 固定声明 MatharA001724.result 直接从带符号和式证明冻结命题的两项结论。",
+      "motivation": "Mathar 询问广义 Stirling 数列 A001724 是否满足给定的五阶递推，以及该数列的生成级数是否为 D 有限。题面采用完整的带符号和式，并将 D 有限性表述为普通有理形式生成级数的性质。",
+      "statement": "定义\n$$\ns(N,K)=[X^K]\\prod_{i=0}^{N-1}(X-i),\\qquad\na(n)=\\sum_{k=0}^n(-1)^{n+k}\\binom{k+4}{4}5^k s(n+4,k+4).\n$$\n\n对每个自然数 $n\\ge 5$，该数列是否满足下列递推关系？\n\n$$\n\\begin{aligned}\na(n)&+5(-n-6)a(n-1)+5(2n^2+22n+61)a(n-2)\\\\\n&-5(n+5)(2n^2+20n+51)a(n-3)\\\\\n&+(5n^4+90n^3+610n^2+1845n+2101)a(n-4)\n -(n+4)^5a(n-5)=0.\n\\end{aligned}\n$$\n\n普通形式生成级数 $O(X)=\\sum_{n\\ge0}a(n)X^n$ 在 $\\mathbb Q$ 上是否为 D 有限？具体而言，是否存在 $r\\in\\mathbb N$ 及多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[X]$，其中至少一个非零，使得\n\n$$\n\\sum_{j=0}^r p_j(X)D^j O(X)=0.\n$$",
+      "title": "Mathar 关于 OEIS A001724 的递推与普通生成级数 D 有限性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220427-6BBB-MatharA001724RecurrenceDFinite",
+  "review_scope": {
+    "boundary_cases": "The signed sum includes both endpoints and the falling product uses the usual empty product. The first recurrence instance n = 5 includes a(0). The operator definition allows j = 0 and r = 0, with a nonzero coefficient required inside the sum.",
+    "correspondence": {
+      "conclusion": "The displayed recurrence is zero at every valid index, and some finite family of rational polynomials, with a nonzero member among the summands, yields a homogeneous formal differential equation for the ordinary series.",
+      "correspondence": "Each integer recurrence coefficient and lag matches the fixed source. The target uses natural subtraction for subscripts and casts n to the integers before coefficient arithmetic. The polynomial inclusion and the iterated formal derivative implement the ordinary-series equation, including the zeroth derivative.",
+      "definitions": "Signed first-kind Stirling numbers are coefficients of the falling-factorial polynomial over the integers. Finset.range (n + 1) gives k from 0 through n. PowerSeries.mk gives the ordinary series with rational coefficients a(n).",
+      "hypotheses": "The recurrence ranges over natural n ≥ 5 and uses integer coefficients. The differential-equation assertion concerns the entire rational formal power series.",
+      "reviewer": "site-review-iesqwF2GRemeEyuiz1ry5fwqAbWmT3a6VRAy6ulp33c",
+      "scope": "The source does not state an onset or name a generating-series convention. The manuscript explicitly takes all valid lagged indices and the ordinary reading. Jovovic’s separate logarithmic EGF identity, Janjic’s formula, Meijer’s asymptotic and the distinct A001722 and A386829 recurrences are separate statements.",
+      "source_statement": "OEIS A001724 revision 43, FORMULA (%F) line 4, beginning “Conjecture D-finite with recurrence”. Line 1 fixes the signed-sum sequence definition. Revision 42 introduced the conjecture."
+    },
+    "dependencies": "OEIS A001724 revision 43 and its revision history, Crstici’s signed sum and Mathlib.RingTheory.PowerSeries.Derivative. Blanco Gómez Proposition 7.39 has the stated EGF premise. The pinned TrureTuring result resolves both frozen clauses directly.",
+    "domains": "Natural indices and polynomial orders, integer sequence and recurrence, rational polynomial coefficients and rational formal power series.",
+    "nonvacuity": "The signed sum gives a(0) = 1. The recurrence applies at n = 5 and all later indices. The explicit nonzero coefficient condition excludes the zero operator.",
+    "preparer": "site-publication-6d105e0bae90628452672f72e867e39e45329571",
+    "reviewer": "site-review-iesqwF2GRemeEyuiz1ry5fwqAbWmT3a6VRAy6ulp33c",
+    "source_sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4",
+    "target_digest": "ee9daa3034115aa64f098e946cdff21f5891f595da5c1b5fbb9d4c8c2c401d84"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. J. Mathar"
+    ],
+    "locator": "OEIS A001724, revision 43 (July 20, 2026), FORMULA lines 1 and 4 (%F). Revision 42 added the conjecture.",
+    "path": "README.md",
+    "prior_credit": "R. J. Mathar posed the conjecture using the sequence for which Borislav Crstici supplied the signed Stirling sum. In Proposition 7.39, Roberto Blanco Gómez derives the recurrence conditional on Vladeta Jovovic’s logarithmic exponential generating function. At the fixed TrureTuring revision, MatharA001724.result derives both the recurrence and ordinary D-finiteness directly from Crstici’s sum.\n\nR. J. Mathar 对该数列提出猜想，Borislav Crstici 给出了其带符号 Stirling 数和式。Roberto Blanco Gómez 在命题 7.39 中以 Vladeta Jovovic 的对数形式指数生成函数为前提，推导了该递推。固定提交中的 TrureTuring 定理 MatharA001724.result 直接从 Crstici 的和式证明递推及普通生成级数的 D 有限性。",
+    "revision": "6d105e0bae90628452672f72e867e39e45329571",
+    "sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4"
+  },
+  "source_digest": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4",
+  "sources": {
+    "README.md": {
+      "sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Derivative\n\nopen scoped BigOperators\n\n/-- Signed Stirling numbers of the first kind from the falling factorial. -/\nnoncomputable def matharA001724Stirling (N K : ℕ) : ℤ :=\n  (∏ i ∈ Finset.range N, (Polynomial.X - Polynomial.C (i : ℤ)) : Polynomial ℤ).coeff K\n\n/-- Crstici's formula for all terms of A001724. -/\nnoncomputable def matharA001724Sequence (n : ℕ) : ℤ :=\n  ∑ k ∈ Finset.range (n + 1),\n    (-1 : ℤ) ^ (n + k) * ((k + 4).choose 4 : ℤ) * (5 : ℤ) ^ k *\n      matharA001724Stirling (n + 4) (k + 4)\n\n/-- Ordinary formal power series for A001724 over the rationals. -/\nnoncomputable def matharA001724Ordinary : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => (matharA001724Sequence n : ℚ))\n\n/-- Mathar's five-lag recurrence and the ordinary-series reading of D-finiteness. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 5 ≤ n →\n    matharA001724Sequence n + 5 * (-(n : ℤ) - 6) * matharA001724Sequence (n - 1) +\n      5 * (2 * (n : ℤ)^2 + 22 * (n : ℤ) + 61) * matharA001724Sequence (n - 2) -\n      5 * ((n : ℤ) + 5) * (2 * (n : ℤ)^2 + 20 * (n : ℤ) + 51) *\n        matharA001724Sequence (n - 3) +\n      (5 * (n : ℤ)^4 + 90 * (n : ℤ)^3 + 610 * (n : ℤ)^2 +\n        1845 * (n : ℤ) + 2101) * matharA001724Sequence (n - 4) -\n      ((n : ℤ) + 4)^5 * matharA001724Sequence (n - 5) = 0) ∧\n  (∃ (r : ℕ) (p : ℕ → Polynomial ℚ),\n    (∃ j : ℕ, j ≤ r ∧ p j ≠ 0) ∧\n    (∑ j ∈ Finset.range (r + 1),\n      (p j : PowerSeries ℚ) * (PowerSeries.derivative^[j]) matharA001724Ordinary) = 0)\n",
+    "state": "preparing",
+    "target_digest": "ee9daa3034115aa64f098e946cdff21f5891f595da5c1b5fbb9d4c8c2c401d84"
+  },
+  "target_id": "proposition"
+}

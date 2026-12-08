@@ -24,6 +24,30 @@
           "value": "五阶递推由前五项确定整个数列。该微分方程用有限个多项式系数描述整个普通形式生成级数。"
         }
       },
+      "review": {
+        "boundary_cases": "The signed sum includes both endpoints and the falling product uses the usual empty product. The first recurrence instance n = 5 includes a(0). The operator definition allows j = 0 and r = 0, with a nonzero coefficient required inside the sum.",
+        "correspondence": {
+          "conclusion": "The displayed recurrence is zero at every valid index, and some finite family of rational polynomials, with a nonzero member among the summands, yields a homogeneous formal differential equation for the ordinary series.",
+          "correspondence": "Each integer recurrence coefficient and lag matches the fixed source. The target uses natural subtraction for subscripts and casts n to the integers before coefficient arithmetic. The polynomial inclusion and the iterated formal derivative implement the ordinary-series equation, including the zeroth derivative.",
+          "definitions": "Signed first-kind Stirling numbers are coefficients of the falling-factorial polynomial over the integers. Finset.range (n + 1) gives k from 0 through n. PowerSeries.mk gives the ordinary series with rational coefficients a(n).",
+          "hypotheses": "The recurrence ranges over natural n ≥ 5 and uses integer coefficients. The differential-equation assertion concerns the entire rational formal power series.",
+          "reviewer": "site-review-iesqwF2GRemeEyuiz1ry5fwqAbWmT3a6VRAy6ulp33c",
+          "scope": "The source does not state an onset or name a generating-series convention. The manuscript explicitly takes all valid lagged indices and the ordinary reading. Jovovic’s separate logarithmic EGF identity, Janjic’s formula, Meijer’s asymptotic and the distinct A001722 and A386829 recurrences are separate statements.",
+          "source_statement": "OEIS A001724 revision 43, FORMULA (%F) line 4, beginning “Conjecture D-finite with recurrence”. Line 1 fixes the signed-sum sequence definition. Revision 42 introduced the conjecture."
+        },
+        "dependencies": "OEIS A001724 revision 43 and its revision history, Crstici’s signed sum and Mathlib.RingTheory.PowerSeries.Derivative. Blanco Gómez Proposition 7.39 has the stated EGF premise. The pinned TrureTuring result resolves both frozen clauses directly.",
+        "domains": "Natural indices and polynomial orders, integer sequence and recurrence, rational polynomial coefficients and rational formal power series.",
+        "evidence": {
+          "audit_sha256": "e473b8831e9dbb8f5f34dc489aa05bc6ea679e127684596c523f2592a78edfa0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "43f57bf42eea8fc1e50eb48857c35bd3eed9feec63d4b2773728ccfbcf1f8205"
+        },
+        "nonvacuity": "The signed sum gives a(0) = 1. The recurrence applies at n = 5 and all later indices. The explicit nonzero coefficient condition excludes the zero operator.",
+        "preparer": "site-publication-6d105e0bae90628452672f72e867e39e45329571",
+        "reviewer": "site-review-iesqwF2GRemeEyuiz1ry5fwqAbWmT3a6VRAy6ulp33c",
+        "source_sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4",
+        "target_digest": "ee9daa3034115aa64f098e946cdff21f5891f595da5c1b5fbb9d4c8c2c401d84"
+      },
       "source": {
         "authors": [
           "R. J. Mathar"
@@ -34,7 +58,7 @@
         "revision": "6d105e0bae90628452672f72e867e39e45329571",
         "sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee9daa3034115aa64f098e946cdff21f5891f595da5c1b5fbb9d4c8c2c401d84"
     }
   }
