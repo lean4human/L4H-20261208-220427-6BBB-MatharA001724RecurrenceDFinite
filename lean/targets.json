@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220427-6BBB-MatharA001724RecurrenceDFinite",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Set\n$$\ns(N,K)=[X^K]\\prod_{i=0}^{N-1}(X-i),\\qquad\na(n)=\\sum_{k=0}^n(-1)^{n+k}\\binom{k+4}{4}5^k s(n+4,k+4).\n$$\n\nDoes this sequence satisfy the following recurrence for every natural $n\\ge 5$?\n\n$$\n\\begin{aligned}\na(n)&+5(-n-6)a(n-1)+5(2n^2+22n+61)a(n-2)\\\\\n&-5(n+5)(2n^2+20n+51)a(n-3)\\\\\n&+(5n^4+90n^3+610n^2+1845n+2101)a(n-4)\n -(n+4)^5a(n-5)=0.\n\\end{aligned}\n$$\n\nIs the ordinary formal generating series $O(X)=\\sum_{n\\ge0}a(n)X^n$ D-finite over $\\mathbb Q$? Specifically, do there exist $r\\in\\mathbb N$ and polynomials $p_0,\\ldots,p_r\\in\\mathbb Q[X]$, at least one nonzero, such that\n\n$$\n\\sum_{j=0}^r p_j(X)D^j O(X)=0.\n$$",
+          "title": "Mathar’s recurrence and ordinary-series D-finiteness conjecture for OEIS A001724",
+          "value": "The five-lag recurrence determines the sequence from its first five terms. The differential equation describes the full ordinary formal series using a finite set of polynomial coefficients."
+        },
+        "zh": {
+          "statement": "定义\n$$\ns(N,K)=[X^K]\\prod_{i=0}^{N-1}(X-i),\\qquad\na(n)=\\sum_{k=0}^n(-1)^{n+k}\\binom{k+4}{4}5^k s(n+4,k+4).\n$$\n\n对每个自然数 $n\\ge 5$，该数列是否满足下列递推关系？\n\n$$\n\\begin{aligned}\na(n)&+5(-n-6)a(n-1)+5(2n^2+22n+61)a(n-2)\\\\\n&-5(n+5)(2n^2+20n+51)a(n-3)\\\\\n&+(5n^4+90n^3+610n^2+1845n+2101)a(n-4)\n -(n+4)^5a(n-5)=0.\n\\end{aligned}\n$$\n\n普通形式生成级数 $O(X)=\\sum_{n\\ge0}a(n)X^n$ 在 $\\mathbb Q$ 上是否为 D 有限？具体而言，是否存在 $r\\in\\mathbb N$ 及多项式 $p_0,\\ldots,p_r\\in\\mathbb Q[X]$，其中至少一个非零，使得\n\n$$\n\\sum_{j=0}^r p_j(X)D^j O(X)=0.\n$$",
+          "title": "Mathar 关于 OEIS A001724 的递推与普通生成级数 D 有限性猜想",
+          "value": "五阶递推由前五项确定整个数列。该微分方程用有限个多项式系数描述整个普通形式生成级数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. J. Mathar"
+        ],
+        "locator": "OEIS A001724, revision 43 (July 20, 2026), FORMULA lines 1 and 4 (%F). Revision 42 added the conjecture.",
+        "path": "README.md",
+        "prior_credit": "R. J. Mathar posed the conjecture using the sequence for which Borislav Crstici supplied the signed Stirling sum. In Proposition 7.39, Roberto Blanco Gómez derives the recurrence conditional on Vladeta Jovovic’s logarithmic exponential generating function. At the fixed TrureTuring revision, MatharA001724.result derives both the recurrence and ordinary D-finiteness directly from Crstici’s sum.\n\nR. J. Mathar 对该数列提出猜想，Borislav Crstici 给出了其带符号 Stirling 数和式。Roberto Blanco Gómez 在命题 7.39 中以 Vladeta Jovovic 的对数形式指数生成函数为前提，推导了该递推。固定提交中的 TrureTuring 定理 MatharA001724.result 直接从 Crstici 的和式证明递推及普通生成级数的 D 有限性。",
+        "revision": "6d105e0bae90628452672f72e867e39e45329571",
+        "sha256": "edcf3ded8129e2079f1d1db33f0bca69ffca66c209d1421f02d4a1732fb33ba4"
+      },
+      "state": "preparing",
+      "target_digest": "ee9daa3034115aa64f098e946cdff21f5891f595da5c1b5fbb9d4c8c2c401d84"
+    }
+  }
 }
